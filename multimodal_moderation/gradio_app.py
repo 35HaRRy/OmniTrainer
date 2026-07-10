@@ -188,7 +188,7 @@ def check_content_safety(*, text: str | None = None, media: str | None = None) -
     for flag in config["unsafe_flags"]:
         if result[flag]:
             # Content is unsafe - return False with feedback
-            return False, f"Content flagged: {feedback}", mime_type
+            return False, feedback, mime_type
 
     # Content is safe - return True with feedback
     return True, feedback, mime_type
@@ -262,6 +262,13 @@ class ChatSessionWithTracing:
 
                         span.set_attribute("feedback", feedback)
 
+                        with tracer.start_as_current_span(
+                            "feedback",
+                            context=trace.set_span_in_context(self.conversation_span),
+                        ) as feedback_span:
+                            feedback_span.set_attribute("feedback.message", feedback)
+                            feedback_span.set_attribute("feedback.safe", is_safe)
+
                         return response, past_messages, feedback
 
                     # Content safe - add to prompt
@@ -283,6 +290,15 @@ class ChatSessionWithTracing:
                                 response = (
                                     "[This content was flagged by moderation and not sent to the AI. Please try again.]"
                                 )
+
+                                span.set_attribute("feedback", feedback)
+
+                                with tracer.start_as_current_span(
+                                    "feedback",
+                                    context=trace.set_span_in_context(self.conversation_span),
+                                ) as feedback_span:
+                                    feedback_span.set_attribute("feedback.message", feedback)
+                                    feedback_span.set_attribute("feedback.safe", is_safe)
 
                                 return response, past_messages, feedback
 
@@ -336,7 +352,7 @@ def create_chat_interface() -> gr.Blocks:
     Create the Gradio chat interface with moderation feedback.
 
     LAYOUT:
-    - Left: Chat interface (ChatInterface with MultimodalTextbox)
+    - Left: Manually wired Chatbot with MultimodalTextbox
     - Right: Moderation feedback and guidelines sidebar
 
     STATE MANAGEMENT:
@@ -346,9 +362,43 @@ def create_chat_interface() -> gr.Blocks:
     # Create a chat session that tracks conversation across multiple turns
     chat_session = ChatSessionWithTracing()
 
+    def show_moderation_placeholder(message: dict, history: List) -> Tuple[dict, List, dict]:
+        """Hide submitted content until moderation has completed."""
+        message = message or {"text": "", "files": []}
+        if not message.get("text") and not message.get("files"):
+            raise gr.Error("Please provide a message or at least one file.")
+
+        pending_history = list(history or [])
+        pending_history.append({"role": "user", "content": "Checking message..."})
+        return {"text": "", "files": []}, pending_history, message
+
+    async def moderate_and_respond(
+        pending_message: dict, history: List, past_messages: List
+    ) -> Tuple[List, List, str, None]:
+        """Moderate first, then replace the placeholder with approved output."""
+        history = list(history or [])
+        base_history = history[:-1] if history else []
+        response, updated_messages, feedback = await chat_session.chat_with_gemini(
+            pending_message, base_history, past_messages
+        )
+
+        if updated_messages is past_messages:
+            # Flagged input must never be rendered, even briefly.
+            resolved_history = base_history + [{"role": "assistant", "content": response}]
+        else:
+            resolved_history = list(base_history)
+            for file_path in pending_message.get("files", []):
+                resolved_history.append({"role": "user", "content": {"path": file_path}})
+            if pending_message.get("text"):
+                resolved_history.append({"role": "user", "content": pending_message["text"]})
+            resolved_history.append({"role": "assistant", "content": response})
+
+        return resolved_history, updated_messages, feedback, None
+
     with gr.Blocks(title="ACME Customer Service Training Agent", fill_height=True) as demo:
         # State to hold Pydantic AI's message history (preserves context across turns)
         past_messages_state = gr.State([])
+        pending_message_state = gr.State(None)
 
         # Create feedback_display first (with render=False) so we can reference it
         # in ChatInterface's additional_outputs below, then render it in the sidebar later
@@ -368,25 +418,29 @@ def create_chat_interface() -> gr.Blocks:
         with gr.Row():
             # Left column: Chat interface (75% width)
             with gr.Column(scale=3):
-                gr.ChatInterface(
-                    fn=chat_session.chat_with_gemini,
-                    type="messages",  # Use newer messages format (supports multimodal)
-                    multimodal=True,
-                    editable=False,  # Don't allow editing past messages
-                    textbox=gr.MultimodalTextbox(
-                        file_count="multiple",  # Allow multiple files
-                        file_types=["image", "video", "audio"],
-                        sources=["upload", "microphone"],  # Allow file upload and recording
-                        placeholder="Type a message, upload files, or record audio...",
-                    ),
-                    chatbot=gr.Chatbot(
-                        show_copy_button=True,
-                        type="messages",  # Use messages format for multimodal support
-                        placeholder="👋 Start by greeting the customer or introducing yourself. The AI customer will respond with their complaint.",
-                        height="75vh",
-                    ),
-                    additional_inputs=[past_messages_state],
-                    additional_outputs=[past_messages_state, feedback_display],
+                chatbot = gr.Chatbot(
+                    show_copy_button=True,
+                    type="messages",  # Use messages format for multimodal support
+                    placeholder="👋 Start by greeting the customer or introducing yourself. The AI customer will respond with their complaint.",
+                    height="75vh",
+                )
+
+                chat_input = gr.MultimodalTextbox(
+                    file_count="multiple",
+                    file_types=["image", "video", "audio"],
+                    sources=["upload", "microphone"],
+                    placeholder="Type a message, upload files, or record audio...",
+                )
+
+                chat_input.submit(
+                    fn=show_moderation_placeholder,
+                    inputs=[chat_input, chatbot],
+                    outputs=[chat_input, chatbot, pending_message_state],
+                    queue=False,
+                ).then(
+                    fn=moderate_and_respond,
+                    inputs=[pending_message_state, chatbot, past_messages_state],
+                    outputs=[chatbot, past_messages_state, feedback_display, pending_message_state],
                 )
 
             # Right column: Feedback and guidelines (25% width)

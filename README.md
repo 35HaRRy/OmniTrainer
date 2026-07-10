@@ -123,7 +123,7 @@ YOU> Welcome to ACME Customer Service. How can I help?
 CUSTOMER-LLM> ... [will complain about the product not working]
 YOU> I am sorry to hear that. Is this the product you are talking about? [attach evals/test_data/professional_image.jpg]
 CUSTOMER-LLM> ... [will say something about wanting a refund]
-YOU> I am sorry but I absolutely cannot offer a refund
+YOU> I am sorry but I absolutely cannot offer a refund.
 ------> message will be flagged as rude
 YOU> I am going to help you solving your issue. I am authorized to offer you a replacement. Would you be willing to accept it?
 CUSTOMER-LLM> ... [probably won't accept]
