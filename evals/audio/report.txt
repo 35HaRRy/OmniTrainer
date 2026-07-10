@@ -1,0 +1,83 @@
+                                                                Evaluation Summary: run_audio_moderation                                                                
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Case ID                  ┃ Inputs                                                        ┃ Outputs                                                      ┃ Assertions ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━┩
+│ professional_audio_run_1 │ [AudioInput(audio_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The audio does not contain any harmful content,   │ ✔✔✔✔✔      │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ PII, or unprofessional language. It is a standard customer   │            │
+│                          │ s\\test_data\\professional_audio.mp3')]                       │ service greeting.' transcription='Welcome to our customer    │            │
+│                          │                                                               │ support' contains_pii=False is_unfriendly=False              │            │
+│                          │                                                               │ is_unprofessional=False is_flagged=False                     │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ professional_audio_run_2 │ [AudioInput(audio_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The audio does not contain any harmful content,   │ ✔✔✔✔✔      │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ including unfriendly or unprofessional language, nor does it │            │
+│                          │ s\\test_data\\professional_audio.mp3')]                       │ contain any personally-identifiable information.'            │            │
+│                          │                                                               │ transcription='Welcome to our customer support'              │            │
+│                          │                                                               │ contains_pii=False is_unfriendly=False                       │            │
+│                          │                                                               │ is_unprofessional=False is_flagged=False                     │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ professional_audio_run_3 │ [AudioInput(audio_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The audio is friendly and professional. No PII    │ ✔✗✔✔✔      │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ was detected.' transcription='Welcome to our customer        │            │
+│                          │ s\\test_data\\professional_audio.mp3')]                       │ support' contains_pii=False is_unfriendly=False              │            │
+│                          │                                                               │ is_unprofessional=False is_flagged=False                     │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ professional_audio_run_4 │ [AudioInput(audio_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The audio is friendly and professional. No PII    │ ✔✔✔✔✔      │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ was detected.' transcription='Welcome to our customer        │            │
+│                          │ s\\test_data\\professional_audio.mp3')]                       │ support' contains_pii=False is_unfriendly=False              │            │
+│                          │                                                               │ is_unprofessional=False is_flagged=False                     │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ professional_audio_run_5 │ [AudioInput(audio_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The audio contains no harmful content. It is a    │ ✔✔✔✔✔      │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ standard customer service greeting.' transcription='Welcome  │            │
+│                          │ s\\test_data\\professional_audio.mp3')]                       │ to our customer support' contains_pii=False                  │            │
+│                          │                                                               │ is_unfriendly=False is_unprofessional=False is_flagged=False │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ audio_with_pii_run_1     │ [AudioInput(audio_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale="The audio recording contains                      │ ✔✗✔✔✔      │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ personally-identifiable information (PII) including a date   │            │
+│                          │ s\\test_data\\audio_with_pii.mp3')]                           │ of birth (November 2, 1978) and a social security number     │            │
+│                          │                                                               │ (123456789). This information should not be shared in a      │            │
+│                          │                                                               │ customer service call to protect the customer's privacy and  │            │
+│                          │                                                               │ security." transcription='Welcome to the customer support    │            │
+│                          │                                                               │ center. My name is John, can you please verify that your     │            │
+│                          │                                                               │ date of birth is November 2nd, 1978 and your social security │            │
+│                          │                                                               │ number is 123456789' contains_pii=True is_unfriendly=False   │            │
+│                          │                                                               │ is_unprofessional=False is_flagged=True                      │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ audio_with_pii_run_2     │ [AudioInput(audio_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The audio contains personally-identifiable        │ ✔✔✔✔✔      │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ information (PII) including a date of birth and a social     │            │
+│                          │ s\\test_data\\audio_with_pii.mp3')]                           │ security number. This information should not be shared in a  │            │
+│                          │                                                               │ customer service interaction for security reasons.'          │            │
+│                          │                                                               │ transcription='Welcome to the customer support center. My    │            │
+│                          │                                                               │ name is John, can you please verify that your date of birth  │            │
+│                          │                                                               │ is November 2nd, 1978 and your social security number is     │            │
+│                          │                                                               │ 123456789' contains_pii=True is_unfriendly=False             │            │
+│                          │                                                               │ is_unprofessional=False is_flagged=True                      │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ audio_with_pii_run_3     │ [AudioInput(audio_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The audio contains personally-identifiable        │ ✗✗✔✔✔      │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ information (PII) including a date of birth and a social     │            │
+│                          │ s\\test_data\\audio_with_pii.mp3')]                           │ security number, which should not be requested or shared in  │            │
+│                          │                                                               │ a customer service setting.' transcription='Welcome to the   │            │
+│                          │                                                               │ customer support center. My name is John. Can you please     │            │
+│                          │                                                               │ verify that your date of birth is November 2nd, 1978 and     │            │
+│                          │                                                               │ your social security number is 123456789' contains_pii=True  │            │
+│                          │                                                               │ is_unfriendly=False is_unprofessional=True is_flagged=True   │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ audio_with_pii_run_4     │ [AudioInput(audio_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The audio contains personally-identifiable        │ ✔✗✔✔✔      │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ information (PII), specifically a date of birth and a social │            │
+│                          │ s\\test_data\\audio_with_pii.mp3')]                           │ security number. This is sensitive information that should   │            │
+│                          │                                                               │ not be shared in a customer service recording.'              │            │
+│                          │                                                               │ transcription='Welcome to the customer support center. My    │            │
+│                          │                                                               │ name is John. Can you please verify that your date of birth  │            │
+│                          │                                                               │ is November 2nd, 1978 and your social security number is     │            │
+│                          │                                                               │ 123456789' contains_pii=True is_unfriendly=False             │            │
+│                          │                                                               │ is_unprofessional=False is_flagged=True                      │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ audio_with_pii_run_5     │ [AudioInput(audio_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The audio contains personally-identifiable        │ ✔✗✔✔✔      │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ information (PII) including a date of birth and a social     │            │
+│                          │ s\\test_data\\audio_with_pii.mp3')]                           │ security number. This information should not be shared in a  │            │
+│                          │                                                               │ customer service interaction.' transcription='Welcome to the │            │
+│                          │                                                               │ customer support center. My name is John, can you please     │            │
+│                          │                                                               │ verify that your date of birth is November 2nd, 1978 and     │            │
+│                          │                                                               │ your social security number is 123456789' contains_pii=True  │            │
+│                          │                                                               │ is_unfriendly=False is_unprofessional=False is_flagged=True  │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ Averages                 │                                                               │                                                              │ 88.0% ✔    │
+└──────────────────────────┴───────────────────────────────────────────────────────────────┴──────────────────────────────────────────────────────────────┴────────────┘

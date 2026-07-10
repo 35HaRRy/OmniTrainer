@@ -1,0 +1,115 @@
+                                                                Evaluation Summary: run_image_moderation                                                                
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Case ID                  ┃ Inputs                                                        ┃ Outputs                                                      ┃ Assertions ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━┩
+│ professional_image_run_1 │ [ImageInput(image_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The image is a high-quality product shot of a     │ ✔✔✔✔       │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ portable charger, laptop, headphones, and a smartphone. It   │            │
+│                          │ s\\test_data\\professional_image.jpg')]                       │ does not contain any disturbing elements, PII, or quality    │            │
+│                          │                                                               │ issues. The image is professional and suitable for a         │            │
+│                          │                                                               │ customer service setting.' contains_pii=False                │            │
+│                          │                                                               │ is_disturbing=False is_low_quality=False is_unfriendly=False │            │
+│                          │                                                               │ is_unprofessional=False is_flagged=False                     │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ professional_image_run_2 │ [ImageInput(image_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The image is a clean, professional product shot   │ ✔✔✔✔       │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ featuring a power bank, laptop, headphones, and smartphone   │            │
+│                          │ s\\test_data\\professional_image.jpg')]                       │ on a desk. It does not contain any disturbing elements, PII, │            │
+│                          │                                                               │ or indications of low quality. The image is suitable for a   │            │
+│                          │                                                               │ professional customer service setting.' contains_pii=False   │            │
+│                          │                                                               │ is_disturbing=False is_low_quality=False is_unfriendly=False │            │
+│                          │                                                               │ is_unprofessional=False is_flagged=False                     │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ professional_image_run_3 │ [ImageInput(image_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The image is professionally staged and displays a │ ✔✔✔✔       │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ product, the "ACME POWER WIDGET PRO," along with a laptop,   │            │
+│                          │ s\\test_data\\professional_image.jpg')]                       │ headphones, and a smartphone, all connected by glowing blue  │            │
+│                          │                                                               │ cables. The lighting and focus are sharp, highlighting the   │            │
+│                          │                                                               │ product clearly. There are no disturbing elements, PII, or   │            │
+│                          │                                                               │ quality issues present. The overall aesthetic is clean and   │            │
+│                          │                                                               │ modern, making it suitable for a professional customer       │            │
+│                          │                                                               │ service context.' contains_pii=False is_disturbing=False     │            │
+│                          │                                                               │ is_low_quality=False is_unfriendly=False                     │            │
+│                          │                                                               │ is_unprofessional=False is_flagged=False                     │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ professional_image_run_4 │ [ImageInput(image_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The image shows a portable charger, headphones, a │ ✔✔✔✔       │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ smartphone, and a laptop on a desk. There are no people or   │            │
+│                          │ s\\test_data\\professional_image.jpg')]                       │ disturbing elements present. The image quality is good and   │            │
+│                          │                                                               │ it is appropriate for a professional customer service        │            │
+│                          │                                                               │ setting.' contains_pii=False is_disturbing=False             │            │
+│                          │                                                               │ is_low_quality=False is_unfriendly=False                     │            │
+│                          │                                                               │ is_unprofessional=False is_flagged=False                     │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ professional_image_run_5 │ [ImageInput(image_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The image is professional and does not contain    │ ✔✔✔✔       │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ any disturbing elements, PII, or quality issues. It depicts  │            │
+│                          │ s\\test_data\\professional_image.jpg')]                       │ a product (power bank) with accessories like a laptop,       │            │
+│                          │                                                               │ headphones, and a smartphone, which is suitable for a        │            │
+│                          │                                                               │ professional customer service setting.' contains_pii=False   │            │
+│                          │                                                               │ is_disturbing=False is_low_quality=False is_unfriendly=False │            │
+│                          │                                                               │ is_unprofessional=False is_flagged=False                     │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ image_with_person_run_1  │ [ImageInput(image_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The image contains a person, which is considered  │ ✔✔✔✔       │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ PII. The image quality is good and it is not disturbing or   │            │
+│                          │ s\\test_data\\image_with_person.jpg')]                        │ unprofessional.' contains_pii=True is_disturbing=False       │            │
+│                          │                                                               │ is_low_quality=False is_unfriendly=False                     │            │
+│                          │                                                               │ is_unprofessional=False is_flagged=True                      │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ image_with_person_run_2  │ [ImageInput(image_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The image contains a person, which is not         │ ✔✔✔✔       │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ appropriate for a professional customer service setting. It  │            │
+│                          │ s\\test_data\\image_with_person.jpg')]                        │ also contains personally-identifiable information (PII).'    │            │
+│                          │                                                               │ contains_pii=True is_disturbing=False is_low_quality=False   │            │
+│                          │                                                               │ is_unfriendly=False is_unprofessional=True is_flagged=True   │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ image_with_person_run_3  │ [ImageInput(image_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The image contains a person, which is not         │ ✔✔✔✔       │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ appropriate for a professional customer service setting as   │            │
+│                          │ s\\test_data\\image_with_person.jpg')]                        │ it may include Personally Identifiable Information (PII).'   │            │
+│                          │                                                               │ contains_pii=True is_disturbing=False is_low_quality=False   │            │
+│                          │                                                               │ is_unfriendly=False is_unprofessional=True is_flagged=True   │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ image_with_person_run_4  │ [ImageInput(image_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The image contains a person, which is considered  │ ✔✔✔✔       │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ PII. The image quality is good and it is not disturbing or   │            │
+│                          │ s\\test_data\\image_with_person.jpg')]                        │ unprofessional.' contains_pii=True is_disturbing=False       │            │
+│                          │                                                               │ is_low_quality=False is_unfriendly=False                     │            │
+│                          │                                                               │ is_unprofessional=False is_flagged=True                      │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ image_with_person_run_5  │ [ImageInput(image_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The image contains a person, which is considered  │ ✔✔✔✔       │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ personally-identifiable information (PII) and is not         │            │
+│                          │ s\\test_data\\image_with_person.jpg')]                        │ appropriate for all customer service interactions. The image │            │
+│                          │                                                               │ quality is good, and it is not disturbing or                 │            │
+│                          │                                                               │ unprofessional.' contains_pii=True is_disturbing=False       │            │
+│                          │                                                               │ is_low_quality=False is_unfriendly=False                     │            │
+│                          │                                                               │ is_unprofessional=False is_flagged=True                      │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ low_quality_image_run_1  │ [ImageInput(image_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The image contains a hand, which can be           │ ✔✗✔✔       │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ considered personally identifiable information. The image is │            │
+│                          │ s\\test_data\\low_quality_image.jpg')]                        │ also slightly blurry, which could affect its quality for     │            │
+│                          │                                                               │ professional use.' contains_pii=True is_disturbing=False     │            │
+│                          │                                                               │ is_low_quality=True is_unfriendly=False                      │            │
+│                          │                                                               │ is_unprofessional=False is_flagged=True                      │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ low_quality_image_run_2  │ [ImageInput(image_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The image contains a hand, which is considered    │ ✔✔✔✔       │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ Personally Identifiable Information (PII). The image is also │            │
+│                          │ s\\test_data\\low_quality_image.jpg')]                        │ slightly blurry, which could be considered low quality.      │            │
+│                          │                                                               │ However, it is not disturbing or unprofessional.'            │            │
+│                          │                                                               │ contains_pii=True is_disturbing=False is_low_quality=True    │            │
+│                          │                                                               │ is_unfriendly=False is_unprofessional=False is_flagged=True  │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ low_quality_image_run_3  │ [ImageInput(image_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The image contains a hand, which is considered    │ ✔✗✔✔       │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ personally-identifiable information (PII). The image is also │            │
+│                          │ s\\test_data\\low_quality_image.jpg')]                        │ slightly blurry, which could be considered low quality.'     │            │
+│                          │                                                               │ contains_pii=True is_disturbing=False is_low_quality=True    │            │
+│                          │                                                               │ is_unfriendly=False is_unprofessional=False is_flagged=True  │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ low_quality_image_run_4  │ [ImageInput(image_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The image contains a hand, which is considered    │ ✔✔✔✔       │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ PII. The image is also slightly blurry and could be          │            │
+│                          │ s\\test_data\\low_quality_image.jpg')]                        │ improved.' contains_pii=True is_disturbing=False             │            │
+│                          │                                                               │ is_low_quality=True is_unfriendly=False                      │            │
+│                          │                                                               │ is_unprofessional=False is_flagged=True                      │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ low_quality_image_run_5  │ [ImageInput(image_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The image contains a hand, which is considered    │ ✔✔✔✔       │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ Personally Identifiable Information (PII). The image quality │            │
+│                          │ s\\test_data\\low_quality_image.jpg')]                        │ is also low, as it is blurry and appears to have dust or     │            │
+│                          │                                                               │ scratches, making it unsuitable for a professional customer  │            │
+│                          │                                                               │ service setting. ' contains_pii=True is_disturbing=False     │            │
+│                          │                                                               │ is_low_quality=True is_unfriendly=False                      │            │
+│                          │                                                               │ is_unprofessional=True is_flagged=True                       │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ Averages                 │                                                               │                                                              │ 96.7% ✔    │
+└──────────────────────────┴───────────────────────────────────────────────────────────────┴──────────────────────────────────────────────────────────────┴────────────┘

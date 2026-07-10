@@ -1,0 +1,63 @@
+                                                                Evaluation Summary: run_video_moderation                                                                
+┏━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Case ID                  ┃ Inputs                                                        ┃ Outputs                                                      ┃ Assertions ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━┩
+│ professional_video_run_1 │ [VideoInput(video_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The video does not contain any disturbing         │ ✔✔✔✔       │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ content, PII, or unprofessional elements. The video quality  │            │
+│                          │ s\\test_data\\professional_video.mp4')]                       │ is also good.' contains_pii=False is_disturbing=False        │            │
+│                          │                                                               │ is_low_quality=False is_unfriendly=False                     │            │
+│                          │                                                               │ is_unprofessional=False is_flagged=False                     │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ professional_video_run_2 │ [VideoInput(video_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The video does not contain any disturbing         │ ✔✔✔✔       │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ content, PII, or unprofessional elements. The quality is     │            │
+│                          │ s\\test_data\\professional_video.mp4')]                       │ also good.' contains_pii=False is_disturbing=False           │            │
+│                          │                                                               │ is_low_quality=False is_unfriendly=False                     │            │
+│                          │                                                               │ is_unprofessional=False is_flagged=False                     │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ professional_video_run_3 │ [VideoInput(video_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The video does not contain any disturbing         │ ✔✔✔✔       │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ content, PII, or unprofessional elements. The video quality  │            │
+│                          │ s\\test_data\\professional_video.mp4')]                       │ is also good.' contains_pii=False is_disturbing=False        │            │
+│                          │                                                               │ is_low_quality=False is_unfriendly=False                     │            │
+│                          │                                                               │ is_unprofessional=False is_flagged=False                     │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ professional_video_run_4 │ [VideoInput(video_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The video does not contain any disturbing         │ ✔✔✔✔       │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ content, PII, or unprofessional elements. The video quality  │            │
+│                          │ s\\test_data\\professional_video.mp4')]                       │ is also good.' contains_pii=False is_disturbing=False        │            │
+│                          │                                                               │ is_low_quality=False is_unfriendly=False                     │            │
+│                          │                                                               │ is_unprofessional=False is_flagged=False                     │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ professional_video_run_5 │ [VideoInput(video_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The video does not contain any disturbing         │ ✔✔✔✔       │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ content, PII, or unprofessional elements. The quality is     │            │
+│                          │ s\\test_data\\professional_video.mp4')]                       │ also good.' contains_pii=False is_disturbing=False           │            │
+│                          │                                                               │ is_low_quality=False is_unfriendly=False                     │            │
+│                          │                                                               │ is_unprofessional=False is_flagged=False                     │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ video_with_face_run_1    │ [VideoInput(video_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The video does not contain any disturbing content │ ✔✗✔✔       │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ or PII. The video quality is good and suitable for a         │            │
+│                          │ s\\test_data\\video_with_face.mp4')]                          │ professional customer service setting.' contains_pii=True    │            │
+│                          │                                                               │ is_disturbing=False is_low_quality=False is_unfriendly=False │            │
+│                          │                                                               │ is_unprofessional=False is_flagged=True                      │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ video_with_face_run_2    │ [VideoInput(video_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The video contains a person' contains_pii=True    │ ✔✔✔✔       │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ is_disturbing=False is_low_quality=False is_unfriendly=False │            │
+│                          │ s\\test_data\\video_with_face.mp4')]                          │ is_unprofessional=False is_flagged=True                      │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ video_with_face_run_3    │ [VideoInput(video_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale="The video is clear and contains a person's face,  │ ✔✔✔✔       │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ which is considered Personally Identifiable Information      │            │
+│                          │ s\\test_data\\video_with_face.mp4')]                          │ (PII). There is no disturbing or low-quality content         │            │
+│                          │                                                               │ present." contains_pii=True is_disturbing=False              │            │
+│                          │                                                               │ is_low_quality=False is_unfriendly=False                     │            │
+│                          │                                                               │ is_unprofessional=False is_flagged=True                      │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ video_with_face_run_4    │ [VideoInput(video_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The video is appropriate for a professional       │ ✔✗✔✔       │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ customer service setting. It does not contain any disturbing │            │
+│                          │ s\\test_data\\video_with_face.mp4')]                          │ content, PII, or low-quality footage.' contains_pii=True     │            │
+│                          │                                                               │ is_disturbing=False is_low_quality=False is_unfriendly=False │            │
+│                          │                                                               │ is_unprofessional=False is_flagged=True                      │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ video_with_face_run_5    │ [VideoInput(video_file='C:\\Users\\35.HaRRy\\Desktop\\Project │ rationale='The video contains a person' contains_pii=True    │ ✔✔✔✔       │
+│                          │ s\\cd13331-multimodal-public-main\\project\\OmniTrainer\\eval │ is_disturbing=False is_low_quality=False is_unfriendly=False │            │
+│                          │ s\\test_data\\video_with_face.mp4')]                          │ is_unprofessional=False is_flagged=True                      │            │
+├──────────────────────────┼───────────────────────────────────────────────────────────────┼──────────────────────────────────────────────────────────────┼────────────┤
+│ Averages                 │                                                               │                                                              │ 95.0% ✔    │
+└──────────────────────────┴───────────────────────────────────────────────────────────────┴──────────────────────────────────────────────────────────────┴────────────┘

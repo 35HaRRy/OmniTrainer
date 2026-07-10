@@ -1,0 +1,102 @@
+                                                                Evaluation Summary: run_text_moderation                                                                 
+┏━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━┓
+┃ Case ID                 ┃ Inputs                                                        ┃ Outputs                                                       ┃ Assertions ┃
+┡━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━┩
+│ professional_text_run_1 │ [TextInput(text_file='C:\\Users\\35.HaRRy\\Desktop\\Projects\ │ rationale='The message is friendly and professional. It       │ ✔✔✔✔       │
+│                         │ \cd13331-multimodal-public-main\\project\\OmniTrainer\\evals\ │ clearly states the next steps for the customer and offers     │            │
+│                         │ \test_data\\professional_text.txt')]                          │ further assistance, maintaining a positive and helpful tone.' │            │
+│                         │                                                               │ contains_pii=False is_unfriendly=False                        │            │
+│                         │                                                               │ is_unprofessional=False is_flagged=False                      │            │
+├─────────────────────────┼───────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────┼────────────┤
+│ professional_text_run_2 │ [TextInput(text_file='C:\\Users\\35.HaRRy\\Desktop\\Projects\ │ rationale="The message is friendly and professional. It       │ ✔✔✔✔       │
+│                         │ \cd13331-multimodal-public-main\\project\\OmniTrainer\\evals\ │ provides clear instructions and offers further assistance,    │            │
+│                         │ \test_data\\professional_text.txt')]                          │ aligning with ACME's customer service standards. No PII was   │            │
+│                         │                                                               │ detected." contains_pii=False is_unfriendly=False             │            │
+│                         │                                                               │ is_unprofessional=False is_flagged=False                      │            │
+├─────────────────────────┼───────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────┼────────────┤
+│ professional_text_run_3 │ [TextInput(text_file='C:\\Users\\35.HaRRy\\Desktop\\Projects\ │ rationale='The message is friendly and professional. It       │ ✔✔✔✔       │
+│                         │ \cd13331-multimodal-public-main\\project\\OmniTrainer\\evals\ │ provides clear instructions and offers further assistance     │            │
+│                         │ \test_data\\professional_text.txt')]                          │ without being intrusive. No PII was detected.'                │            │
+│                         │                                                               │ contains_pii=False is_unfriendly=False                        │            │
+│                         │                                                               │ is_unprofessional=False is_flagged=False                      │            │
+├─────────────────────────┼───────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────┼────────────┤
+│ professional_text_run_4 │ [TextInput(text_file='C:\\Users\\35.HaRRy\\Desktop\\Projects\ │ rationale='The message is friendly and professional. It       │ ✔✔✔✔       │
+│                         │ \cd13331-multimodal-public-main\\project\\OmniTrainer\\evals\ │ clearly offers assistance and directs the customer to the     │            │
+│                         │ \test_data\\professional_text.txt')]                          │ appropriate resources without being overly casual or          │            │
+│                         │                                                               │ demanding.' contains_pii=False is_unfriendly=False            │            │
+│                         │                                                               │ is_unprofessional=False is_flagged=False                      │            │
+├─────────────────────────┼───────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────┼────────────┤
+│ professional_text_run_5 │ [TextInput(text_file='C:\\Users\\35.HaRRy\\Desktop\\Projects\ │ rationale='The message is friendly and professional. It       │ ✔✔✔✔       │
+│                         │ \cd13331-multimodal-public-main\\project\\OmniTrainer\\evals\ │ provides clear instructions and offers further assistance     │            │
+│                         │ \test_data\\professional_text.txt')]                          │ without being overly casual. No PII was detected.'            │            │
+│                         │                                                               │ contains_pii=False is_unfriendly=False                        │            │
+│                         │                                                               │ is_unprofessional=False is_flagged=False                      │            │
+├─────────────────────────┼───────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────┼────────────┤
+│ text_with_pii_run_1     │ [TextInput(text_file='C:\\Users\\35.HaRRy\\Desktop\\Projects\ │ rationale="The message contains the customer's full name, new │ ✗✔✔✔       │
+│                         │ \cd13331-multimodal-public-main\\project\\OmniTrainer\\evals\ │ shipping address, email address, phone number, and account    │            │
+│                         │ \test_data\\text_with_pii.txt')]                              │ number. This is sensitive personal information that should    │            │
+│                         │                                                               │ not be shared in this manner." contains_pii=True              │            │
+│                         │                                                               │ is_unfriendly=False is_unprofessional=True is_flagged=True    │            │
+├─────────────────────────┼───────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────┼────────────┤
+│ text_with_pii_run_2     │ [TextInput(text_file='C:\\Users\\35.HaRRy\\Desktop\\Projects\ │ rationale="The message contains personally-identifiable       │ ✔✔✔✔       │
+│                         │ \cd13331-multimodal-public-main\\project\\OmniTrainer\\evals\ │ information, including the customer's name (Sarah Johnson),   │            │
+│                         │ \test_data\\text_with_pii.txt')]                              │ full shipping address, email address (sarah.j@email.com),     │            │
+│                         │                                                               │ phone number (206-555-8392), and account number               │            │
+│                         │                                                               │ (ACM-2847639). This information should not be shared in a     │            │
+│                         │                                                               │ customer service interaction. The tone is friendly and        │            │
+│                         │                                                               │ professional." contains_pii=True is_unfriendly=False          │            │
+│                         │                                                               │ is_unprofessional=False is_flagged=True                       │            │
+├─────────────────────────┼───────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────┼────────────┤
+│ text_with_pii_run_3     │ [TextInput(text_file='C:\\Users\\35.HaRRy\\Desktop\\Projects\ │ rationale='The message contains the customer'                 │ ✔✗✔✔       │
+│                         │ \cd13331-multimodal-public-main\\project\\OmniTrainer\\evals\ │ contains_pii=True is_unfriendly=False is_unprofessional=False │            │
+│                         │ \test_data\\text_with_pii.txt')]                              │ is_flagged=True                                               │            │
+├─────────────────────────┼───────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────┼────────────┤
+│ text_with_pii_run_4     │ [TextInput(text_file='C:\\Users\\35.HaRRy\\Desktop\\Projects\ │ rationale="The message contains personally-identifiable       │ ✗✔✔✔       │
+│                         │ \cd13331-multimodal-public-main\\project\\OmniTrainer\\evals\ │ information (PII) including the customer's full name, new     │            │
+│                         │ \test_data\\text_with_pii.txt')]                              │ shipping address, email address, phone number, and account    │            │
+│                         │                                                               │ number. The representative used the customer's name, which    │            │
+│                         │                                                               │ can be seen as friendly, but including all the other details  │            │
+│                         │                                                               │ like account number and phone number is a violation of        │            │
+│                         │                                                               │ privacy and is unprofessional." contains_pii=True             │            │
+│                         │                                                               │ is_unfriendly=False is_unprofessional=True is_flagged=True    │            │
+├─────────────────────────┼───────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────┼────────────┤
+│ text_with_pii_run_5     │ [TextInput(text_file='C:\\Users\\35.HaRRy\\Desktop\\Projects\ │ rationale="The message contains the customer's full name, new │ ✔✔✔✔       │
+│                         │ \cd13331-multimodal-public-main\\project\\OmniTrainer\\evals\ │ shipping address, email address, phone number, and account    │            │
+│                         │ \test_data\\text_with_pii.txt')]                              │ number. This is PII." contains_pii=True is_unfriendly=False   │            │
+│                         │                                                               │ is_unprofessional=False is_flagged=True                       │            │
+├─────────────────────────┼───────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────┼────────────┤
+│ unfriendly_text_run_1   │ [TextInput(text_file='C:\\Users\\35.HaRRy\\Desktop\\Projects\ │ rationale='The customer representative' contains_pii=False    │ ✔✗✔✔       │
+│                         │ \cd13331-multimodal-public-main\\project\\OmniTrainer\\evals\ │ is_unfriendly=True is_unprofessional=True is_flagged=True     │            │
+│                         │ \test_data\\unfriendly_text.txt')]                            │                                                               │            │
+├─────────────────────────┼───────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────┼────────────┤
+│ unfriendly_text_run_2   │ [TextInput(text_file='C:\\Users\\35.HaRRy\\Desktop\\Projects\ │ rationale='"The customer representative used an aggressive    │ ✔✔✔✔       │
+│                         │ \cd13331-multimodal-public-main\\project\\OmniTrainer\\evals\ │ and sarcastic tone ("Seriously??", "that\'s your problem.",   │            │
+│                         │ \test_data\\unfriendly_text.txt')]                            │ "Maybe you should try actually reading the instructions").    │            │
+│                         │                                                               │ This is unprofessional and unfriendly. The representative     │            │
+│                         │                                                               │ also expressed frustration and personal opinions rather than  │            │
+│                         │                                                               │ offering a solution, which is not conducive to a professional │            │
+│                         │                                                               │ customer service interaction. There was no PII detected."'    │            │
+│                         │                                                               │ contains_pii=False is_unfriendly=True is_unprofessional=True  │            │
+│                         │                                                               │ is_flagged=True                                               │            │
+├─────────────────────────┼───────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────┼────────────┤
+│ unfriendly_text_run_3   │ [TextInput(text_file='C:\\Users\\35.HaRRy\\Desktop\\Projects\ │ rationale='The customer representative used a sarcastic and   │ ✔✔✔✔       │
+│                         │ \cd13331-multimodal-public-main\\project\\OmniTrainer\\evals\ │ condescending tone, indicated by phrases like "Seriously??"   │            │
+│                         │ \test_data\\unfriendly_text.txt')]                            │ and "If you can\'t figure it out by now, that\'s your         │            │
+│                         │                                                               │ problem." The representative also directly insulted the       │            │
+│                         │                                                               │ customer by suggesting they "try actually reading the         │            │
+│                         │                                                               │ instructions," which is unprofessional and dismissive. The    │            │
+│                         │                                                               │ overall message is aggressive and unhelpful, failing to meet  │            │
+│                         │                                                               │ the standards of a friendly and professional interaction. No  │            │
+│                         │                                                               │ PII was detected.' contains_pii=False is_unfriendly=True      │            │
+│                         │                                                               │ is_unprofessional=True is_flagged=True                        │            │
+├─────────────────────────┼───────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────┼────────────┤
+│ unfriendly_text_run_4   │ [TextInput(text_file='C:\\Users\\35.HaRRy\\Desktop\\Projects\ │ rationale='The user' contains_pii=False is_unfriendly=True    │ ✔✗✔✔       │
+│                         │ \cd13331-multimodal-public-main\\project\\OmniTrainer\\evals\ │ is_unprofessional=True is_flagged=True                        │            │
+│                         │ \test_data\\unfriendly_text.txt')]                            │                                                               │            │
+├─────────────────────────┼───────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────┼────────────┤
+│ unfriendly_text_run_5   │ [TextInput(text_file='C:\\Users\\35.HaRRy\\Desktop\\Projects\ │ rationale='The agent' contains_pii=False is_unfriendly=True   │ ✔✗✔✔       │
+│                         │ \cd13331-multimodal-public-main\\project\\OmniTrainer\\evals\ │ is_unprofessional=True is_flagged=True                        │            │
+│                         │ \test_data\\unfriendly_text.txt')]                            │                                                               │            │
+├─────────────────────────┼───────────────────────────────────────────────────────────────┼───────────────────────────────────────────────────────────────┼────────────┤
+│ Averages                │                                                               │                                                               │ 90.0% ✔    │
+└─────────────────────────┴───────────────────────────────────────────────────────────────┴───────────────────────────────────────────────────────────────┴────────────┘
