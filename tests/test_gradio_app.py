@@ -160,3 +160,56 @@ async def test_chat_with_gemini_blocks_flagged_content():
             # Verify feedback contains warning
             assert "flagged" in feedback.lower(), \
                 "Feedback should indicate content was flagged"
+
+
+def _get_fn(demo, name):
+    return next(f.fn for f in demo.fns.values() if f.name == name)
+
+
+def test_moderation_step_runs_only_after_placeholder_succeeds():
+    """The moderation step must not run when the submit step raises"""
+    demo = create_chat_interface()
+    deps = {dep["api_name"]: dep for dep in demo.config["dependencies"]}
+    assert deps["moderate_and_respond"]["trigger_only_on_success"]
+
+
+async def test_empty_submit_is_skipped_without_moderation():
+    """Empty submissions should not reach moderation or start a conversation"""
+    demo = create_chat_interface()
+    show_placeholder = _get_fn(demo, "show_moderation_placeholder")
+    moderate_and_respond = _get_fn(demo, "moderate_and_respond")
+
+    _, _, pending = show_placeholder({"text": "", "files": []}, [])
+    assert pending is None
+
+    with patch('multimodal_moderation.gradio_app.check_content_safety') as mock_moderation:
+        result = await moderate_and_respond(pending, [], [], None)
+
+    assert not mock_moderation.called
+    assert result[-1] is None, "No conversation should be started for an empty submit"
+
+
+async def test_each_browser_session_gets_its_own_conversation():
+    """Sessions are created per browser state and restart after End Conversation"""
+    demo = create_chat_interface()
+    moderate_and_respond = _get_fn(demo, "moderate_and_respond")
+    end_conversation = _get_fn(demo, "end_conversation")
+
+    with patch.object(ChatSessionWithTracing, "chat_with_gemini") as mock_chat:
+        mock_chat.return_value = ("AI response", [], "feedback")
+        pending = {"text": "Hello", "files": []}
+        history = [{"role": "user", "content": "Checking message..."}]
+
+        *_, session_a = await moderate_and_respond(pending, history, [], None)
+        *_, session_b = await moderate_and_respond(pending, history, [], None)
+        assert session_a.session_id != session_b.session_id
+
+        *_, same_session = await moderate_and_respond(pending, history, [], session_a)
+        assert same_session is session_a
+
+        _, cleared = end_conversation(session_a)
+        assert cleared is None
+        assert session_a.conversation_span is None
+
+        *_, new_session = await moderate_and_respond(pending, history, [], cleared)
+        assert new_session.session_id != session_a.session_id
