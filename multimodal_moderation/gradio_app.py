@@ -343,6 +343,7 @@ class ChatSessionWithTracing:
         """
         if self.conversation_span:
             self.conversation_span.end()
+            self.conversation_span = None
             logger.info(f"Conversation {self.session_id} ended")
         return "Conversation ended. Refresh the page to start a new session."
 
@@ -359,23 +360,28 @@ def create_chat_interface() -> gr.Blocks:
     - past_messages_state: Holds Pydantic AI message history across turns
     - feedback_display: Shows moderation results from the backend
     """
-    # Create a chat session that tracks conversation across multiple turns
-    chat_session = ChatSessionWithTracing()
 
     def show_moderation_placeholder(message: dict, history: List) -> Tuple[dict, List, dict]:
         """Hide submitted content until moderation has completed."""
         message = message or {"text": "", "files": []}
         if not message.get("text") and not message.get("files"):
-            raise gr.Error("Please provide a message or at least one file.")
+            # Leave pending_message empty; moderate_and_respond shows the warning (toasts need the queue)
+            return gr.skip(), gr.skip(), None
 
         pending_history = list(history or [])
         pending_history.append({"role": "user", "content": "Checking message..."})
         return {"text": "", "files": []}, pending_history, message
 
     async def moderate_and_respond(
-        pending_message: dict, history: List, past_messages: List
-    ) -> Tuple[List, List, str, None]:
+        pending_message: dict, history: List, past_messages: List, chat_session: ChatSessionWithTracing | None
+    ) -> Tuple[List, List, str, None, ChatSessionWithTracing]:
         """Moderate first, then replace the placeholder with approved output."""
+        if pending_message is None:
+            gr.Warning("Please provide a message or at least one file.")
+            return gr.skip(), gr.skip(), gr.skip(), None, chat_session
+        # Each browser session gets its own conversation span, started lazily on the first turn
+        if chat_session is None:
+            chat_session = ChatSessionWithTracing()
         history = list(history or [])
         base_history = history[:-1] if history else []
         response, updated_messages, feedback = await chat_session.chat_with_gemini(
@@ -393,12 +399,21 @@ def create_chat_interface() -> gr.Blocks:
                 resolved_history.append({"role": "user", "content": pending_message["text"]})
             resolved_history.append({"role": "assistant", "content": response})
 
-        return resolved_history, updated_messages, feedback, None
+        return resolved_history, updated_messages, feedback, None, chat_session
+
+    def end_conversation(chat_session: ChatSessionWithTracing | None) -> Tuple[str, None]:
+        if chat_session is not None:
+            chat_session.end_conversation()
+        return "Conversation ended. Refresh the page to start a new session.", None
 
     with gr.Blocks(title="ACME Customer Service Training Agent", fill_height=True) as demo:
         # State to hold Pydantic AI's message history (preserves context across turns)
         past_messages_state = gr.State([])
         pending_message_state = gr.State(None)
+        chat_session_state = gr.State(
+            None,
+            delete_callback=lambda session: session.end_conversation() if session else None,
+        )
 
         # Create feedback_display first (with render=False) so we can reference it
         # in ChatInterface's additional_outputs below, then render it in the sidebar later
@@ -437,10 +452,10 @@ def create_chat_interface() -> gr.Blocks:
                     inputs=[chat_input, chatbot],
                     outputs=[chat_input, chatbot, pending_message_state],
                     queue=False,
-                ).then(
+                ).success(
                     fn=moderate_and_respond,
-                    inputs=[pending_message_state, chatbot, past_messages_state],
-                    outputs=[chatbot, past_messages_state, feedback_display, pending_message_state],
+                    inputs=[pending_message_state, chatbot, past_messages_state, chat_session_state],
+                    outputs=[chatbot, past_messages_state, feedback_display, pending_message_state, chat_session_state],
                 )
 
             # Right column: Feedback and guidelines (25% width)
@@ -475,7 +490,9 @@ def create_chat_interface() -> gr.Blocks:
                 )
 
         # Wire up the end conversation button
-        end_button.click(fn=chat_session.end_conversation, outputs=end_status).then(
+        end_button.click(
+            fn=end_conversation, inputs=chat_session_state, outputs=[end_status, chat_session_state]
+        ).then(
             lambda: gr.Textbox(visible=True), outputs=end_status
         )
 
